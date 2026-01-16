@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE PERFUME – RESPONSIVE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;transition:.3s}
+body{min-height:100vh;background:linear-gradient(120deg,#0f0f0f,#1a1a1a,#0f2027);color:white;overflow-x:hidden;}
+header{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:15px 20px;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+header h2{font-size:24px;text-shadow:0 0 10px #ff0080;}
+header input{padding:10px 18px;border-radius:30px;border:none;outline:none;width:220px;background:rgba(255,255,255,.07);color:white;box-shadow:0 0 5px rgba(255,255,255,.2);font-size:14px}
+.cartBtn{padding:10px 18px;border-radius:30px;background:linear-gradient(45deg,#ff0080,#ff8c00);cursor:pointer;font-weight:bold;box-shadow:0 0 12px rgba(255,140,0,.5);font-size:14px;}
+.cartBtn:hover{transform:scale(1.05) rotate(2deg);box-shadow:0 0 25px rgba(255,140,0,.8);}
+#hero{margin:15px;border-radius:20px;height:220px;overflow:hidden;position:relative}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;opacity:0;transition:1s;animation:slideAnim 1s ease-in-out;background:linear-gradient(135deg,#ff0080,#ff8c00);border-radius:15px;text-shadow:0 0 8px #fff;}
+.slide.active{opacity:1}
+@keyframes slideAnim{0%{transform:scale(.95)}100%{transform:scale(1)}}
+
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:15px 20px}
+.filters button{padding:8px 18px;border-radius:25px;border:none;cursor:pointer;background:rgba(255,255,255,.08);color:white;transition:.3s;font-weight:bold;font-size:13px;}
+.filters button:hover{background:linear-gradient(45deg,#ff0080,#ff8c00);transform:scale(1.05);}
+.rangeBox{display:flex;align-items:center;gap:8px;font-size:13px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:15px 20px}
+.card{background:rgba(255,255,255,.06);border-radius:20px;padding:15px;text-align:center;backdrop-filter:blur(10px);transition:.6s;cursor:pointer;position:relative;box-shadow:0 0 10px rgba(255,0,128,.1);}
+.card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 25px 60px rgba(255,0,128,.6);}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px;transition:.3s}
+.card img:hover{transform:scale(1.05) rotate(-1deg);}
+
+.modal,.payModal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:400;padding:10px}
+.modalBox,.payBox{background:#111;padding:25px;border-radius:20px;max-width:400px;width:100%;text-align:center;transition:.3s;box-shadow:0 0 20px rgba(255,0,128,.5);}
+.modalBox img{width:100%;border-radius:12px}
+.modalBox button,.payBox button{margin-top:12px;padding:12px 35px;border:none;border-radius:25px;background:linear-gradient(45deg,#ff0080,#ff8c00);color:white;font-size:16px;cursor:pointer;transition:.3s;}
+.modalBox button:hover,.payBox button:hover{transform:scale(1.05);box-shadow:0 0 12px rgba(255,140,0,.7);}
+
+#cartPanel{position:fixed;right:0;top:0;width:320px;max-width:100%;height:100%;background:rgba(20,20,20,.96);padding:15px;transform:translateX(100%);transition:.5s;z-index:300;overflow-y:auto;}
+#cartPanel.show{transform:translateX(0);}
+.cart-item{display:flex;align-items:center;gap:8px;margin-bottom:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:8px;position:relative;transition:.3s;box-shadow:0 0 4px rgba(255,255,255,.1);}
+.cart-item:hover{background:rgba(255,255,255,.12);}
+.cart-item img{width:50px;height:50px;border-radius:8px;object-fit:cover;transition:.3s;}
+.cart-item img:hover{transform:scale(1.1);}
+.cart-item .deleteBtn{position:absolute;top:6px;right:6px;background:red;border:none;border-radius:50%;color:white;width:20px;height:20px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.cart-item .deleteBtn:hover{transform:scale(1.3);box-shadow:0 0 8px red;}
+.cart-item .buyItem{position:absolute;bottom:6px;right:6px;background:linear-gradient(45deg,#00ffcc,#0088ff);color:#000;font-weight:bold;padding:4px 10px;border-radius:10px;cursor:pointer;transition:.3s;box-shadow:0 0 8px #00ffcc;font-size:12px;}
+.cart-item .buyItem:hover{transform:scale(1.1) rotate(-2deg);box-shadow:0 0 15px #00ffcc;}
+
+footer{margin-top:50px;padding:30px 15px;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);border-top-left-radius:30px;border-top-right-radius:30px;transition:.3s;}
+footer h3{margin-bottom:8px;text-shadow:0 0 5px #ff0080;font-size:14px}
+footer p,footer a{color:#ccc;font-size:12px;text-decoration:none;transition:.3s;}
+footer a:hover,footer p:hover{color:white;}
+.footerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;}
+.socials span{display:inline-block;margin-right:8px;font-size:18px;cursor:pointer;transition:.3s;}
+.socials span:hover{transform:scale(1.2) rotate(10deg);color:#ff8c00;}
+
+@media(max-width:480px){
+header input{width:100%;margin-top:5px}
+.filters{flex-direction:column;gap:8px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:10px}
+.card img{height:150px}
+}
+
+.payBox input {
+  width: 100%;
+  padding: 12px 18px;
+  margin: 8px 0;
+  border-radius: 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(255,0,128,0.2);
+}
+
+.payBox input::placeholder {
+  color: rgba(255,255,255,0.5);
+  transition: all 0.3s ease;
+}
+
+.payBox input:focus {
+  border: 2px solid #ff0080;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 12px rgba(255,0,128,0.6);
+}
+
+.payBox input:hover {
+  background: rgba(255,255,255,0.08);
+  transform: scale(1.02);
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>✨ LUXE PERFUME</h2>
+<input id="search" placeholder="Search perfume...">
+<div class="cartBtn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</div>
+</header>
+
+<div id="hero">
+<div class="slide active">Best Sellers</div>
+<div class="slide">Luxury Collection</div>
+<div class="slide">New Arrivals</div>
+</div>
+
+<div class="filters">
+<button onclick="setGender('all')">All</button>
+<button onclick="setGender('men')">For Men</button>
+<button onclick="setGender('women')">For Women</button>
+<button onclick="setGender('unisex')">Unisex</button>
+<div class="rangeBox">
+<input type="range" id="price" min="20000" max="150000" value="150000">
+<span id="priceVal">150000 ֏</span>
+</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal"><div class="modalBox" id="modalBox"></div></div>
+
+<div class="payModal" id="payModal">
+<div class="payBox" id="payBox">
+<h2>Enter Card Info</h2>
+<input type="text" id="cardNum" placeholder="Card Number">
+<input type="text" id="cardName" placeholder="Name on Card">
+<input type="text" id="cardExp" placeholder="MM/YY">
+<input type="text" id="cardCVV" placeholder="CVV">
+<button id="payBtn">Pay</button>
+<p style="margin-top:10px;cursor:pointer;color:#f08;" onclick="closePay()">Cancel</p>
+</div>
+</div>
+
+<div id="cartPanel">
+<h2>Cart <span style="cursor:pointer" onclick="toggleCart()">✖</span></h2>
+<div id="cart"></div>
+<h3 id="total"></h3>
+</div>
+
+<footer>
+<div class="footerGrid">
+<div>
+<h3>LUXE PERFUME</h3>
+<p>100% Original Luxury Fragrances</p>
+</div>
+<div>
+<h3>Categories</h3>
+<p>Men</p><p>Women</p><p>Unisex</p>
+</div>
+<div>
+<h3>Contact</h3>
+<p>support@luxeperfume.com</p>
+<p>+374 00 00 00</p>
+</div>
+<div>
+<h3>Follow</h3>
+<div class="socials">
+<span>🌐</span><span>📸</span><span>📘</span>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Perfume Data
+const perfumes = [
+{id:1,name:"Dior Sauvage",brand:"Dior",price:68000,gender:"men",rating:4.8,img:"https://i.pinimg.com/originals/bf/96/14/bf9614dee1dcd97e9bb4ee15b54963d3.jpg",desc:"Թարմ, համեմված, փայտային տղամարդու օծանելիք"},
+{id:2,name:"Bleu de Chanel",brand:"Chanel",price:79000,gender:"men",rating:4.7,img:"https://media.s-bol.com/m7mNmYG4EN6E/2R5XP51/1200x1200.jpg",desc:"Կլասիկ, ցիտրուսային, փայտային, շքեղ տղամարդու օծանելիք"},
+{id:3,name:"Baccarat Rouge 540",brand:"Maison Francis Kurkdjian",price:145000,gender:"unisex",rating:4.9,img:"https://parteomperfumes.com.br/wp-content/uploads/2024/06/Maison-Francis-Kurkdjian-Baccarat-Rouge-540.jpg",desc:"Քաղցր, շքեղ, unisex օծանելիք"},
+{id:4,name:"YSL Libre",brand:"YSL",price:72000,gender:"women",rating:4.7,img:"https://th.bing.com/th/id/OIP.k-APpzozs2o6ZjI4z5AOdAHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Կլասիկ, ծաղկային, կանացի օծանելիք"},
+{id:5,name:"Tom Ford Black Orchid",brand:"Tom Ford",price:99000,gender:"unisex",rating:4.8,img:"https://jestpieknie.pl/wp-content/uploads/2021/04/jak-rozpoznac-podrobke-tom-ford-black-orchid.jpg",desc:"Մութ ծաղկային, շքեղ unisex օծանելիք"},
+{id:6,name:"Creed Aventus",brand:"Creed",price:135000,gender:"men",rating:4.9,img:"https://i.etsystatic.com/21100511/r/il/3e1b4b/6483668539/il_1080xN.6483668539_eeym.jpg",desc:"Թարմ, մրգային, համեմված տղամարդու օծանելիք"},
+{id:7,name:"Kilian Love, Don't Be Shy",brand:"Kilian",price:142000,gender:"women",rating:4.8,img:"https://fimgs.net/himg/o.100376.jpg",desc:"Քաղցր, ծաղկային, կանացի օծանելիք"},
+{id:8,name:"Armani Code",brand:"Armani",price:65000,gender:"men",rating:4.6,img:"https://media.sephora.eu/content/dam/digital/pim/published/A/ARMANI/P10043241/84740-media_1.jpg?scaleWidth=undefined&scaleHeight=undefined&scaleMode=undefined",desc:"Կլասիկ, տաք, համեմված տղամարդու օծանելիք"},
+{id:9,name:"Versace Eros",brand:"Versace",price:56000,gender:"men",rating:4.6,img:"https://www.sephora.com/productimages/product/p382751-av-2-zoom.jpg",desc:"Թարմ, գրավիչ տղամարդու օծանելիք"},
+{id:10,name:"Initio Parfums Rehab",brand:"Initio",price:148000,gender:"unisex",rating:4.9,img:"https://fraguru.com/photogram/p1200/bq/mx/KpJ8c5Y9sj9lJ0wA.jpg",desc:"Ինտենսիվ, շքեղ unisex օծանելիք"},
+
+{id:11,name:"Gucci Bloom",brand:"Gucci",price:72000,gender:"women",rating:4.6,img:"https://sokilondon.com/wp-content/uploads/2023/05/Gucci-Bloom-Eau-de-Toilette.png",desc:"Թարմ, ծաղկային, կանացի օծանելիք"},
+{id:12,name:"Prada Luna Rossa",brand:"Prada",price:63000,gender:"men",rating:4.5,img:"https://fimgs.net/himg/o.N254Tu2pbwL.jpg",desc:"Արմատիկ, համեմված, փայտային տղամարդու օծանելիք"},
+{id:13,name:"Chanel No.5",brand:"Chanel",price:90000,gender:"women",rating:4.9,img:"https://66.media.tumblr.com/61c2dca691a19f7fbbc93c8865afbcff/tumblr_nnvkthqARD1s07dhio1_1280.jpg",desc:"Իկոնիկ ծաղկային ալդեհիդ կանացի օծանելիք"},
+{id:14,name:"Yves Saint Laurent Y",brand:"YSL",price:68000,gender:"men",rating:4.7,img:"https://www.myoriginal.com.ua/img/product/56928-2.jpg",desc:"Թարմ, արոմատիկ տղամարդու օծանելիք"},
+{id:15,name:"Jo Malone Peony & Blush Suede",brand:"Jo Malone",price:75000,gender:"women",rating:4.8,img:"https://product.hstatic.net/200000530637/product/nuoc_hoa_jo_malone_peony___blush_suede_100ml_e99aa52d5554452382d39c19e92b6198_large.jpg",desc:"Նուրբ, ծաղկային, մրգային կանացի օծանելիք"},
+{id:16,name:"Hermès Terre d'Hermès",brand:"Hermès",price:82000,gender:"men",rating:4.8,img:"https://fimgs.net/himg/o.MEfgsbOudLX.jpg",desc:"Երկրային, փայտային, համեմված տղամարդու օծանելիք"},
+{id:17,name:"Maison Margiela Replica Jazz Club",brand:"Maison Margiela",price:88000,gender:"unisex",rating:4.7,img:"https://microless.com/cdn/products/11961c0df75e8aaeff1ae23efe593f93-hi.jpg",desc:"Տաք, հարմարավետ unisex օծանելիք, հիշեցնում է ջազային գիշերները"},
+{id:18,name:"Byredo Gypsy Water",brand:"Byredo",price:94000,gender:"unisex",rating:4.8,img:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/e7eb8a176883615.64d51f0b6505a.png",desc:"Փայտային, արոմատիկ unisex օծանելիք"},
+{id:19,name:"Dolce & Gabbana Light Blue",brand:"Dolce & Gabbana",price:65000,gender:"women",rating:4.6,img:"https://www.novela.com.sg/asset/WWJKeHJGNlFOaDlLUmMrTWJma0NMa3dTdzRTZ1NLd1gyUXUzckRDQk4raG45UzRTd2dnZitMdWVyUFkyMmlJVFNtWUlITDRjb01EaysvQ0wrczFTU1B3eDVpclZqZ2U2VUdGVFFmaUNJek15aGNvdHA5T05hS3hiQ1RHM3JiY2hjRmtwZ0RLWHhsaGdRWlNLSkZvbzNmNGpaY2ZQMXhpY2pFUHEwSXNYWnp3PQ",desc:"Թարմ ցիտրուսային ծաղկային կանացի օծանելիք"},
+{id:20,name:"Armani Si",brand:"Armani",price:78000,gender:"women",rating:4.7,img:"https://fraguru.com/himg/o.KjrL5qfcRKV.jpg",desc:"Շքեղ, մրգային, ծաղկային կանացի օծանելիք"},
+{id:21,name:"Viktor & Rolf Spicebomb",brand:"Viktor & Rolf",price:72000,gender:"men",rating:4.8,img:"https://fraguru.com/himg/o.TeEJc4PtXpd.jpg",desc:"Ահեղ, համեմված տղամարդու օծանելիք"},
+{id:22,name:"Tom Ford Oud Wood",brand:"Tom Ford",price:130000,gender:"unisex",rating:4.9,img:"https://piimages.parfumo.de/8/8/247591_5f1c20b998358c38eab3ac32727ac30a_oud-wood-parfum.jpg",desc:"Հակառակի, շքեղ փայտային unisex օծանելիք"},
+{id:23,name:"Creed Green Irish Tweed",brand:"Creed",price:128000,gender:"men",rating:4.9,img:"https://d2r9epyceweg5n.cloudfront.net/stores/002/455/293/products/cree6_31-49dbc0190e8be40c4516674981467820-1024-1024.jpg",desc:"Թարմ, կանաչ, արոմատիկ տղամարդու օծանելիք"},
+{id:24,name:"Kilian Straight to Heaven",brand:"Kilian",price:142000,gender:"unisex",rating:4.8,img:"https://www.myperfumeshop.com.au/cdn/shop/products/kilian-straight-to-heaven-edp-perfume-cologne-917166.jpg?v=1684533854&width=800",desc:"Քաղցր, ալկոհոլային, amber unisex օծանելիք"},
+{id:25,name:"Dior J'adore",brand:"Dior",price:88000,gender:"women",rating:4.8,img:"https://sokilondon.com/wp-content/uploads/2021/07/JAdore-LOr-1-1000x1000.png",desc:"Կանացի, ծաղկային, նուրբ շքեղություն"},
+{id:26,name:"Hermès Un Jardin Sur Le Nil",brand:"Hermès",price:69000,gender:"unisex",rating:4.7,img:"https://www.orental.ru/upload/resize_cache/catalog/hermes/870_870_1/un-jardin-sur-le-nil.jpg",desc:"Թարմ, կանաչ, մրգային unisex օծանելիք"},
+{id:27,name:"Chanel Allure Homme Sport",brand:"Chanel",price:71000,gender:"men",rating:4.6,img:"https://unifive.ru/uploads/image/file/15696/Chanel_Allure_Homme_Sport_Eau_Extreme_2.jpg",desc:"Թարմ, ցիտրուսային, սպորտային տղամարդու օծանելիք"},
+{id:28,name:"Dior Miss Dior Blooming Bouquet",brand:"Dior",price:76000,gender:"women",rating:4.8,img:"https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dwb59a94a2/Y0996612/Y0996612_C099700102_E02_GHC.jpg?sw=1850&sh=1850",desc:"Թարմ, ծաղկային, ռոմանտիկ կանացի օծանելիք"},
+{id:29,name:"Tom Ford Neroli Portofino",brand:"Tom Ford",price:120000,gender:"unisex",rating:4.9,img:"https://beautymall.s3.ap-southeast-1.amazonaws.com/media/20250214210841/tom_ford_neroli_portofino_2.jpg",desc:"Թարմ, ցիտրուսային, արոմատիկ շքեղ unisex"},
+{id:30,name:"Jo Malone Wood Sage & Sea Salt",brand:"Jo Malone",price:85000,gender:"unisex",rating:4.8,img:"https://3.bp.blogspot.com/-1E9b7g-4exA/Wa-czRnyfRI/AAAAAAAAHdQ/7st3lY2y_d0-eNxMRqvPezFdgd1Gx6bvwCLcBGAs/s1600/Jo%2BMalone%2Bwsss.jpg",desc:"Թարմ, երկրային, unisex օծանելիք"},
+{id:31,name:"YSL Black Opium",brand:"YSL",price:77000,gender:"women",rating:4.7,img:"https://cdn.notinoimg.com/detail_main_hq/yves-saint-laurent/3365440787971_11/yves-saint-laurent-black-opium-eau-de-parfum-holgyeknek_.jpg",desc:"Քաղցր, սուրճային, ծաղկային կանացի օծանելիք"},
+{id:32,name:"Viktor & Rolf Flowerbomb",brand:"Viktor & Rolf",price:92000,gender:"women",rating:4.9,img:"https://cdn.notinoimg.com/detail_main_hq/viktor-rolf/3614273987936_06/flowerbomb-extreme___250115.jpg",desc:"Ահեղ, ծաղկային կանացի օծանելիք"},
+{id:33,name:"Creed Silver Mountain Water",brand:"Creed",price:132000,gender:"unisex",rating:4.9,img:"https://cdn.shopify.com/s/files/1/0402/0210/9079/files/silvermountainwaterplp.png?v=1748477175&width=1920",desc:"Թարմ, ցիտրուսային, կանաչ unisex օծանելիք"},
+{id:34,name:"Maison Margiela Replica Lazy Sunday Morning",brand:"Maison Margiela",price:88000,gender:"unisex",rating:4.8,img:"https://cdn.notinoimg.com/detail_main_hq/maison-margiela/3605521932464_03/replica-lazy-sunday-morning___240902.jpg",desc:"Մեղմ, մաքուր, ծաղկային unisex օծանելիք"},
+{id:35,name:"Giorgio Armani Acqua di Giò",brand:"Armani",price:70000,gender:"men",rating:4.7,img:"https://i1.perfumesclub.com/grande/193520-4.jpg",desc:"Թարմ, ջրային, արոմատիկ տղամարդու օծանելիք"},
+{id:36,name:"Dolce & Gabbana The One",brand:"Dolce & Gabbana",price:75000,gender:"men",rating:4.7,img:"https://parfymica.se/wp-content/uploads/2023/04/dolce-gabbana-the-one.png",desc:"Տաք, համեմված, արաբերական տղամարդու օծանելիք"},
+{id:37,name:"Kilian Good Girl Gone Bad",brand:"Kilian",price:140000,gender:"women",rating:4.8,img:"https://www.scentedsamples.co.uk/cdn/shop/files/IMG-9084.jpg?v=1708971745&width=1946",desc:"Համարձակ, ծաղկային, մրգային կանացի օծանելիք"},
+{id:38,name:"Byredo Bal d’Afrique",brand:"Byredo",price:92000,gender:"unisex",rating:4.8,img:"https://ciel.ge/wp-content/uploads/2023/05/byredo-bal-d-afrique-fasi-860x860.jpg",desc:"Տաք, քաղցր, ծաղկային unisex օծանելիք"},
+{id:39,name:"Paco Rabanne 1 Million",brand:"Paco Rabanne",price:68000,gender:"men",rating:4.6,img:"https://parfemoriginalas.rs/wp-content/uploads/2022/11/Paco-Rabanne-1-Million-Elixir.jpg",desc:"Համեմված, քաղցր, գրավիչ տղամարդու օծանելիք"},
+{id:40,name:"Maison Francis Kurkdjian Amyris Femme",brand:"Maison Francis Kurkdjian",price:98000,gender:"women",rating:4.7,img:"https://image.rakuten.co.jp/kinscent/cabinet/09759614/09903560/10012065/imgrc0123989719.jpg",desc:"Թարմ, ցիտրուսային, փայտային, ծաղկային կանացի օծանելիք"},
+{id:41,name:"Tom Ford Soleil Blanc",brand:"Tom Ford",price:125000,gender:"unisex",rating:4.8,img:"https://static.wixstatic.com/media/d3ea02_6744bda5f6954ceeadf67b1b07b4bd1b~mv2.jpg/v1/fill/w_800,h_792,al_c/d3ea02_6744bda5f6954ceeadf67b1b07b4bd1b~mv2.jpg",desc:"Տաք, արաբերական, ծաղկային unisex օծանելիք"},
+{id:42,name:"Chanel Bleu de Chanel Parfum",brand:"Chanel",price:88000,gender:"men",rating:4.9,img:"https://apaniche.vn/wp-content/uploads/2023/05/Chanel-Bleu-De-Chanel-Parfum-chinh-hang.jpg",desc:"Խորը, փայտային, արոմատիկ տղամարդու օծանելիք"},
+{id:43,name:"Dior Addict",brand:"Dior",price:93000,gender:"women",rating:4.7,img:"https://fimgs.net/photogram/p1200/6n/qs/OadAKlHcgU2zd77v.jpg",desc:"Ահեղ, ծաղկային, արաբերական կանացի օծանելիք"},
+{id:44,name:"Gucci Guilty Absolute Pour Homme",brand:"Gucci",price:77000,gender:"men",rating:4.6,img:"https://www.fridaycharm.com/cdn/shop/files/gucci33.jpg?v=1685346316",desc:"Փայտային, կաշվե տղամարդու օծանելիք"},
+{id:45,name:"Byredo Blanche",brand:"Byredo",price:94000,gender:"women",rating:4.7,img:"https://cdn.vuahanghieu.com/unsafe/0x0/left/top/smart/filters:quality(90)/https://admin.vuahanghieu.com/upload/news/content/2024/05/nuoc-hoa-nu-byredo-blanche-edp-100ml-1-jpg-1715312779-10052024104619.jpg",desc:"Մաքուր, մեղմ, ծաղկային կանացի օծանելիք"},
+{id:46,name:"Creed Love in White",brand:"Creed",price:140000,gender:"women",rating:4.9,img:"https://fimgs.net/photogram/p1200/dk/jb/RUnVxGO2hhrGotIr.jpg",desc:"Շքեղ, մեղմ, ծաղկային կանացի օծանելիք"},
+{id:47,name:"Viktor & Rolf Bonbon",brand:"Viktor & Rolf",price:88000,gender:"women",rating:4.7,img:"https://www.myperfumeshop.com.au/cdn/shop/files/Viktor_Rolf_Bonbon_Couture_EDP_Intense_-_Google_Search_-_0000148602_5.jpg?v=1702042416&width=1181",desc:"Քաղցր, կարամելային, ծաղկային կանացի օծանելիք"},
+{id:48,name:"Armani Acqua di Gio Profumo",brand:"Armani",price:95000,gender:"men",rating:4.9,img:"https://cdn.notinoimg.com/detail_main_hq/armani/3614273906470_04/armani-acqua-di-gio-parfum-profumo-per-uomo___230510.jpg",desc:"Թարմ, արոմատիկ, ջրային տղամարդու օծանելիք"},
+{id:49,name:"Maison Francis Kurkdjian Oud Satin Mood",brand:"Maison Francis Kurkdjian",price:148000,gender:"unisex",rating:4.9,img:"https://www.franciskurkdjian.com/on/demandware.static/-/Library-Sites-MaisonFrancisKurkdjianSharedLibrary/default/dw42bcb3a8/EID_2025_duo_triptych_mobile_1080x1080.jpg",desc:"Բարեբախտ, շքեղ oud ծաղկային unisex օծանելիք"},
+{id:50,name:"Dolce & Gabbana Light Blue Sun",brand:"Dolce & Gabbana",price:78000,gender:"women",rating:4.8,img:"https://th.bing.com/th/id/R.a4986998c72d81ce5ab28fce604312b1?rik=LRI0OmUqNfH%2fOQ&pid=ImgRaw&r=0",desc:"Ամառային, ցիտրուսային, ծաղկային կանացի օծանելիք"},
+{id:51,name:"Tom Ford Tobacco Vanille",brand:"Tom Ford",price:145000,gender:"unisex",rating:4.9,img:"https://cdn.cimri.io/image/1200x1200/tom-ford-tobacco-vanille-edp-100-ml-sprey-erkek-parfumu_247975751.jpg",desc:"Տաք, համեմված, քաղցր unisex օծանելիք"},
+{id:52,name:"Chanel Gabrielle",brand:"Chanel",price:92000,gender:"women",rating:4.8,img:"https://www.brocard.ua/media/catalog/product/cache/V01290512/eyJ3IjoxMDAwLCJoIjoxMDAwLCJvIjoiY2F0YWxvZ1wvcHJvZHVjdFwvXC8zXC8xXC8zMTQ1ODkxMjA1MjUxXzEuanBnIn0=/chanel-gabrielle-chanel.jpg",desc:"Լուսավոր, ծաղկային կանացի օծանելիք"},
+{id:53,name:"YSL La Nuit de L’Homme",brand:"YSL",price:71000,gender:"men",rating:4.7,img:"https://www.thegioinuochoa.com.vn/uploads/gallery/uri/202404/1712650933.8092.png",desc:"Արաբերական, համեմված տղամարդու օծանելիք"},
+{id:54,name:"Gucci Flora Gorgeous Gardenia",brand:"Gucci",price:76000,gender:"women",rating:4.7,img:"https://tse3.mm.bing.net/th/id/OIP.U-wkgQEh4O1cQ9rLl0jPIgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Ծաղկային, մրգային կանացի օծանելիք"},
+{id:55,name:"Hermès Eau des Merveilles",brand:"Hermès",price:82000,gender:"women",rating:4.8,img:"https://sokilondon.com/wp-content/uploads/2023/10/Hermes-eau-des-Merveilles-bleue.png",desc:"Փայտային, փայլուն կանացի օծանելիք"},
+{id:56,name:"Creed Himalaya",brand:"Creed",price:138000,gender:"men",rating:4.9,img:"https://fraguru.com/himg/o.i9PHiCm48Hj.jpg",desc:"Թարմ, համեմված տղամարդու օծանելիք, տպավորված Հիմալայան լեռներով"},
+{id:57,name:"Byredo Mojave Ghost",brand:"Byredo",price:94000,gender:"unisex",rating:4.8,img:"https://tse4.mm.bing.net/th/id/OIP.pPprCSdhbrZjRNmKa-wuqAHaHZ?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Փայտային, արոմատիկ unisex օծանելիք"},
+{id:58,name:"Kilian Rolling in Love",brand:"Kilian",price:142000,gender:"women",rating:4.8,img:"https://tse2.mm.bing.net/th/id/OIP.Vy8Yn1ERnygBDXCMbqm8HAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Քաղցր, ծաղկային, gourmand կանացի օծանելիք"},
+{id:59,name:"Paco Rabanne Invictus",brand:"Paco Rabanne",price:68000,gender:"men",rating:4.6,img:"https://tse2.mm.bing.net/th/id/OIP.esITBUtM1FEMkL7aAWFTGwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Թարմ, սպորտային տղամարդու օծանելիք"},
+{id:60,name:"Maison Margiela Replica Beach Walk",brand:"Maison Margiela",price:88000,gender:"women",rating:4.8,img:"https://tse2.mm.bing.net/th/id/OIP.qRUOT2rnDTqnAxw2D7CwMgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",desc:"Թարմ, ցիտրուսային, ծաղկային կանացի օծանելիք"}
+];
+
+
+// State
+let gender="all",cart=[]
+const grid=document.getElementById("grid")
+const search=document.getElementById("search")
+const price=document.getElementById("price")
+const priceVal=document.getElementById("priceVal")
+const modal=document.getElementById("modal")
+const modalBox=document.getElementById("modalBox")
+const cartPanel=document.getElementById("cartPanel")
+const count=document.getElementById("count")
+const total=document.getElementById("total")
+const payModal=document.getElementById("payModal")
+const payBox=document.getElementById("payBox")
+const payBtn=document.getElementById("payBtn")
+
+// Filter & Render
+price.oninput=()=>{priceVal.innerText=price.value+" ֏";render()}
+search.oninput=render
+function setGender(g){gender=g;render()}
+
+function render(){
+grid.innerHTML=""
+perfumes.filter(p=>(gender=="all"||p.gender==gender)&&p.price<=price.value&&p.name.toLowerCase().includes(search.value.toLowerCase()))
+.forEach(p=>grid.innerHTML+=`
+<div class="card" onclick="openProduct(${p.id})">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>${p.price} ֏</p>
+⭐ ${p.rating}
+</div>`)
+}
+render()
+
+// Hero Slider
+let i=0
+const slides=document.querySelectorAll('.slide')
+setInterval(()=>{slides.forEach(s=>s.classList.remove('active'));slides[i].classList.add('active');i=(i+1)%slides.length},3500)
+
+// Product Modal
+function openProduct(id){
+const p=perfumes.find(x=>x.id==id)
+modal.style.display="flex"
+modalBox.innerHTML=`
+<img src="${p.img}">
+<h2>${p.name}</h2>
+<p>${p.desc}</p>
+<h3>${p.price} ֏</h3>
+<button onclick="addToCart(${id})">BUY</button>`
+}
+modal.onclick=e=>{if(e.target==modal)modal.style.display="none"}
+
+// Cart Functions
+function addToCart(id){
+let it=cart.find(x=>x.id==id)
+if(it)it.qty++ 
+else cart.push({...perfumes.find(x=>x.id==id),qty:1})
+updateCart()
+modal.style.display="none"
+toggleCart()
+}
+
+function toggleCart(){cartPanel.classList.toggle("show");updateCart()}
+
+function updateCart(){
+const c=document.getElementById("cart")
+c.innerHTML=""
+let t=0
+cart.forEach((p,i)=>{
+t+=p.price*p.qty
+c.innerHTML+=`
+<div class="cart-item">
+<img src="${p.img}">
+<div>
+<b>${p.name}</b><br>
+${p.qty} x ${p.price} ֏
+</div>
+<button class="deleteBtn" onclick="removeItem(${i})">✖</button>
+<button class="buyItem" onclick="openBank(${i})">BUY</button>
+</div>`
+})
+total.innerText="Total: "+t+" ֏"
+count.innerText=cart.reduce((a,b)=>a+b.qty,0)
+}
+
+function removeItem(i){cart.splice(i,1);updateCart()}
+
+// Bank Card Modal
+function openBank(i){
+payModal.style.display="flex"
+payBtn.onclick=()=>{
+  const num=document.getElementById("cardNum").value
+  const name=document.getElementById("cardName").value
+  const exp=document.getElementById("cardExp").value
+  const cvv=document.getElementById("cardCVV").value
+  if(!num||!name||!exp||!cvv){alert("Fill all fields!");return;}
+  alert("Payment Successful! 🎉")
+  cart.splice(i,1)
+  updateCart()
+  closePay()
+}
+}
+
+function closePay(){payModal.style.display="none"}
+</script>
+</body>
+</html>
